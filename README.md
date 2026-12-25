@@ -51,13 +51,10 @@ The Pico SDK and the ARM toolchain are required, and Pico-PIO-USB for boards tha
 ```sh
 git clone --recurse-submodules https://github.com/PicoPlus-devel/pico-ngpPlus.git
 cd pico-ngpPlus
-git -C pico_shared apply ../patches/pico_shared.patch
 ./bld.sh -c 1        # Pimoroni Pico DV Demo Base, RP2040
 ./bld.sh -c 8 -2     # Fruit Jam, RP2350
 ./bld.sh -h          # all options and boards
 ```
-
-The patch adds the Neo Geo Pocket to the shared framework. It is needed until these changes are part of pico_shared.
 
 `hosttest/` contains a program that runs the emulator core on a PC, see [hosttest/README.md](hosttest/README.md).
 
