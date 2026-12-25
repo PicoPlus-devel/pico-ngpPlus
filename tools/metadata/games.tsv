@@ -1,0 +1,36 @@
+# For tools/mkmetadata.py: titles whose IGDB game or art cannot be found by their name.
+# title (No-Intro, without brackets)	IGDB id, or -	title of the art, a picture in the cache, none, or -	title of the logo, or -
+# With two IGDB ids the second fills in what the first does not have.
+Baseball Stars - Pocket Sports Series	273094,43992	-	-
+Delta Warp - RetroHQ Fixed	43978	Delta Warp	Delta Warp
+Densha de Go! 2 on Neo Geo Pocket	145766	-	Densha de Go! 2 on NeoGeo Pocket
+Densha de Go! 2 on NeoGeo Pocket	145766	Densha de Go! 2 on Neo Geo Pocket	-
+Fatal Fury - First Contact - Pocket Fighting Series	44000	Fatal Fury F-Contact - Pocket Fighting Series	Fatal Fury F-Contact - Pocket Fighting Series
+King of Fighters, The - Battle de Paradise	70518	-	-
+Last Blade, The - Beyond the Destiny	43987	-	-
+Melon-chan no Seichou Nikki	47622	-	-
+Neo 21 - Pocket Casino Series	47607	Neo 21 - Real Casino Series	-
+Neo Baccarat - Pocket Casino Series	47605	igdb/47605_cov_0.jpg	-
+Neo Cherry Master - Real Casino Series	75492,43980	-	-
+Neo Cherry Master Color - Pocket Casino Series	43980	Neo Cherry Master Color - Real Casino Series	-
+Neo Dragon's Wild - Pocket Casino Series	47606	Neo Dragon's Wild - Real Casino Series	Neo Dragon's Wild - Real Casino Series
+Neo Mystery Bonus - Pocket Casino Series	43979	Neo Mystery Bonus - Real Casino Series	-
+Neo Turf Masters - Pocket Sports Series	392403	Neo Turf Masters	Neo Turf Masters
+NeoGeo Cup '98	39529	Neo Geo Cup '98	-
+NeoGeo Cup '98 Plus Color - Pocket Sports Series	43976	-	-
+Nige-ron-pa	43961	Nigeronpa	-
+PP-AA01 - Pusher - Program - Hontai Controller Gawa	-	none	-
+Pachi-Slot Aruze Oukoku - Porcano 2	47610	Pachi-Slot Aruze Oukoku Pocket - Porcano 2	-
+Pachi-Slot Aruze Oukoku Pocket - Azteca	47612	-	-
+Pachi-Slot Aruze Oukoku Pocket - Delsol 2	47618	-	-
+Pachi-Slot Aruze Oukoku Pocket - Ohanabi	279817	Pachi-Slot Aruze Oukoku Pocket - Oohanabi	-
+Pachinko Hisshou Guide - Pocket Parlor	47621	-	-
+Renketsu Puzzle Tsunagete Pon!	47623	-	-
+Renketsu Puzzle Tsunagete Pon! Color	44002	-	Renketsu Puzzle Tsunagete Pon!
+SNK vs. Capcom - Card Fighters' Clash - Capcom Version	28398	-	-
+SNK vs. Capcom - Card Fighters' Clash - SNK Version	28399	-	-
+SNK vs. Capcom - Gekitotsu Card Fighters - Capcom Supporter Version	28398	-	SNK vs. Capcom - Gekitotsu Card Fighters - SNK Supporter Version
+SNK vs. Capcom - Gekitotsu Card Fighters - SNK Supporter Version	28399	-	-
+Shinki Sekai Evolution - Hateshinai Dungeon	43990	-	-
+Shougi no Tatsujin	47600	-	-
+Soreike!! Hanafuda Doujou	43995	-	-

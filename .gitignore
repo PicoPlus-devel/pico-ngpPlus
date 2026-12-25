@@ -1,0 +1,30 @@
+# Build results
+build*/
+releases/
+releases_bl/
+*.o
+*.uf2
+*.elf
+
+# Host test program and its output
+hosttest/ngp_host
+hosttest/ngp_host_fast
+hosttest/out/
+
+# Games and saves do not belong in this repository
+*.ngp
+*.ngc
+*.ngf
+*.wav
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+*Zone.Identifier
+
+# Python
+__pycache__/
+
+# Pictures that tools/make_assets.py writes before they are converted
+assets/*.ppm

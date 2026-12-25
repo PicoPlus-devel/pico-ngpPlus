@@ -1,0 +1,86 @@
+# For tools/mkmetadata.py: the parts of the art left and right of the picture, for a title of the art or a file of it.
+# title or file	other picture in the cache, or -	left; right: each x, y and height in percent of the art
+Bakumatsu Rouman Tokubetsu Hen - Gekka no Kenshi - Tsuki ni Saku Hana, Chiri Yuku Hana	-	8,8,78;62,3,50
+Baseball Stars - Pocket Sports Series	-	0,5,85;70,14,46
+Baseball Stars Color - Pocket Sports Series	-	0,5,85;70,14,46
+Big Bang Pro Wrestling	-	33,8,44;47,8,44
+Bikkuriman 2000 - Viva! Pocket Festival!	-	18,36,52;62,36,52
+Biomotor Unitron	-	8,8,56;66,8,56
+Biomotor Unitron (USA, Europe)	-	7,10,54;68,10,54
+Bust-A-Move Pocket	-	14,8,60;66,8,66
+Cool Boarders Pocket	-	14,18,44;68,5,55
+Crush Roller	-	22,8,52;70,8,52
+Dark Arms - Beast Buster 1999	-	3,2,80;74,8,50
+Delta Warp	-	16,8,60;62,8,60
+Densetsu no Ogre Battle Gaiden - Zenobia no Ouji	-	6,5,75;60,5,72
+Densha de Go! 2 on Neo Geo Pocket	-	18,22,60;62,6,50
+Dive Alert - Becky's Version	-	14,26,46;52,26,46
+Dive Alert - Burn Hen	-	28,26,46;54,26,46
+Dive Alert - Matt's Version	-	28,26,46;54,26,46
+Dive Alert - Rebecca Hen	-	14,26,46;53,26,46
+Dynamite Slugger	-	4,4,46;72,8,42
+Evolution - Eternal Dungeons	-	30,42,46;72,42,46
+Fantastic Night Dreams - Cotton	-	20,8,53;55,8,53
+Faselei! (Europe)	-	30,24,44;50,24,44
+Faselei! (Japan)	-	35,26,42;53,26,42
+Fatal Fury F-Contact - Pocket Fighting Series	-	10,6,62;62,6,62
+Ganbare Neo Poke-kun	-	2,8,62;55,8,62
+Kikou Seiki Unitron - Sono Tsuide. Hikari Umareru Chi Yori.	-	40,8,52;68,8,52
+King of Fighters R-1 - Pocket Fighting Series	-	16,6,62;58,6,62
+King of Fighters R-2 - Pocket Fighting Series	-	12,44,46;56,44,46
+Last Blade, The - Beyond the Destiny	-	8,5,80;62,5,47
+Memories Off - Pure	-	35,3,54;56,3,54
+Metal Slug - 1st Mission	-	14,26,64;56,10,48
+Metal Slug - 2nd Mission	-	8,10,74;62,12,50
+Mezase! Kanji Ou	-	6,40,48;61,28,60
+Mizuki Shigeru no Youkai Shashinkan	-	17,32,56;58,18,62
+Neo 21 - Real Casino Series	-	3,10,78;72,4,48
+47605_cov_0	-	0,48,36;60,22,50
+Neo Cherry Master - Real Casino Series	-	34,4,40;62,4,40
+Neo Cherry Master Color - Real Casino Series	-	34,4,42;62,4,42
+Neo Derby Champ Daiyosou	-	8,8,46;62,8,46
+Neo Dragon's Wild - Real Casino Series	-	14,4,40;48,6,40
+Neo Geo Cup '98	-	12,26,60;62,26,60
+NeoGeo Cup '98 Plus Color - Pocket Sports Series	-	18,6,58;58,14,50
+Neo Mystery Bonus - Real Casino Series	-	6,3,46;30,3,46
+Neo Poke Pro Yakyuu	-	2,34,50;77,34,50
+Neo Turf Masters	-	18,10,54;62,10,54
+Nigeronpa	-	26,14,48;54,14,48
+Pac-Man	-	28,6,52;70,4,54
+Pachi-Slot Aruze Oukoku Pocket - Dekahel 2	-	26,50,42;58,50,42
+Pachi-Slot Aruze Oukoku Pocket - Delsol 2	-	40,46,42;76,38,46
+Pachi-Slot Aruze Oukoku Pocket - Hanabi	-	41,56,36;64,52,40
+Pachi-Slot Aruze Oukoku Pocket - Oohanabi	-	24,50,42;56,54,40
+Pachi-Slot Aruze Oukoku Pocket - Porcano 2	-	5,36,56;68,36,56
+Pachi-Slot Aruze Oukoku Pocket - Ward of Lights	-	38,54,38;62,48,42
+Pachi-Slot Aruze Oukoku Pocket - e-Cup	-	10,34,54;73,32,46
+Pachinko Hisshou Guide - Pocket Parlor	-	36,40,50;78,38,54
+Party Mail	-	8,30,52;70,14,50
+Pocket Love - if	-	24,6,56;60,6,56
+Pocket Reversi	igdb/43989_cov_0.jpg	24,42,40;64,42,40
+Pocket Tennis - Pocket Sports Series	-	12,28,50;52,20,58
+Pocket Tennis Color - Pocket Sports Series	-	12,8,52;66,8,60
+Puyo Pop	-	28,6,50;55,6,50
+Puzzle Bobble Mini	-	10,4,62;72,4,70
+Puzzle Link	-	18,8,72;42,2,58
+Puzzle Link 2	-	15,6,54;58,8,76
+Renketsu Puzzle Tsunagete Pon!	-	20,36,50;60,10,80
+Renketsu Puzzle Tsunagete Pon! Color	-	20,36,50;60,10,80
+Rockman - Battle _ Fighters	-	8,5,84;64,3,50
+SNK Gals' Fighters	igdb/43983_art_0.jpg	8,0,98;36,0,98
+SNK vs. Capcom - Card Fighters 2 - Expand Edition	-	28,4,48;55,2,50
+SNK vs. Capcom - Card Fighters' Clash - Capcom Version	-	5,10,70;58,20,44
+SNK vs. Capcom - Card Fighters' Clash - SNK Version	-	28,16,52;66,12,72
+SNK vs. Capcom - Gekitotsu Card Fighters - Capcom Supporter Version	-	5,14,72;56,22,46
+SNK vs. Capcom - Gekitotsu Card Fighters - SNK Supporter Version	-	32,22,46;68,12,72
+SNK vs. Capcom - The Match of the Millennium	-	12,6,84;58,6,62
+Samurai Shodown! - Pocket Fighting Series	-	14,14,50;58,6,54
+Samurai Shodown! 2 - Pocket Fighting Series	-	26,2,62;66,22,66
+Shanghai Mini	-	8,24,60;72,24,60
+Shinki Sekai Evolution - Hateshinai Dungeon	-	18,42,47;56,38,50
+Shougi no Tatsujin	-	10,45,41;66,45,41
+Shougi no Tatsujin Color	-	10,54,34;66,54,34
+Sonic The Hedgehog - Pocket Adventure	-	32,14,58;56,14,58
+Soreike!! Hanafuda Doujou	-	6,28,38;74,10,44
+Super Real Mahjong - Premium Collection	-	36,20,46;68,2,46
+Tsunagete Pon! 2	-	18,6,54;60,8,76
