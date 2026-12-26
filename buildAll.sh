@@ -29,7 +29,6 @@ done
 # build for Pico 2 (w) -arm-s
 # No pico2_w binaries for HWConfig 1 (#132)
 # no pico_w binaries for HWConfig 2 (#136)
-# No build for WaveShare RP2350-PiZero (#7)
 HWCONFIGS="1 2 5 6 7 8 9 10 12 13 15 17 18 19 20"
 for HWCONFIG in $HWCONFIGS
 do

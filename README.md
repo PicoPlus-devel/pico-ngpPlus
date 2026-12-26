@@ -9,12 +9,12 @@ The project is in development and has not been released.
 | Board | HW_CONFIG | State |
 |---|---|---|
 | Pimoroni Pico DV Demo Base with a Pico (RP2040) | 1 | Tested on the board |
-| Adafruit Fruit Jam (RP2350) | 8 | Tested on the board, some tests remain |
+| Adafruit Fruit Jam (RP2350) | 8 | Tested on the board |
 | Breadboard or PCB with a Pico or Pico 2 | 2 | Builds, not tested |
-| Adafruit Fruit Jam with Touch Deck LCD | 19 | Builds, not tested |
+| Adafruit Fruit Jam with Touch Deck LCD | 19 | Tested on the board |
 | PicoPocket with a Pico or Pico 2 | 20 | Builds, not tested |
 
-The other boards of the pico_shared framework are listed in `buildAll.sh`, but have not been built yet.
+The emulator also builds for the other boards in `buildAll.sh`, but has not been tested on them.
 
 On a board without PSRAM a game is written to the flash memory before it starts. A Pico with 2 MB of flash can hold games of up to about 1.4 MB. On a board with PSRAM games are loaded into PSRAM.
 
@@ -40,7 +40,7 @@ In the game list, START shows the box art and the description of a game, when th
 
 The metadata consists of box art, a description and a bezel for each game. It is stored on the SD card in `/Metadata/NGP`. The files are named after the CRC32 of the game.
 
-On RP2350 boards with HDMI, the bezel is shown around the picture at the Normal size. **Border Mode** in the settings menu selects the bezel of the game or a drawing of the console. A game without its own bezel shows the console.
+On RP2350 boards, the bezel is shown around the picture at the Normal size. **Border Mode** in the settings menu selects the bezel of the game or a drawing of the console. A game without its own bezel shows the console.
 
 `tools/mkmetadata.py` makes the metadata from the sources listed under Credits. The downloaded pictures are not part of this repository. For the game information it needs the Client ID and secret of an [IGDB](https://api-docs.igdb.com/) account, which are passed as environment variables.
 

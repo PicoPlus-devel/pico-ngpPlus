@@ -39,8 +39,8 @@ FRENS_ATTRACT_DIRS("/roms/NGP");
 static constexpr uint32_t CPUFreqKHz = 252000;
 #define SAMPLE_RATE 44100
 
-// A bezel around the picture: only with a framebuffer of the whole screen
-#if PICO_RP2350 && !FRENS_LCD
+// A bezel around the picture: only with a framebuffer of the whole screen, which every RP2350 board has
+#if PICO_RP2350
 #define NGP_BEZEL 1
 #else
 #define NGP_BEZEL 0
