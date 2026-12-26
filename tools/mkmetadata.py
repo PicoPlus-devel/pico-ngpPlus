@@ -162,15 +162,18 @@ def shorten(s):
 
 
 def title_of(name):
-    """The name as shown: The at the front, a colon before a subtitle"""
+    """The name as shown: The at the front, and at the end what sets a beta, demo or translation apart"""
+    kind = re.search(r" \((Beta|Demo|English translation)( \d)?\)", name)
+    kind = kind[0] if kind else ""
+    room = NAME_MAX - len(kind)
     t = re.sub(r" - (Pocket (Sports|Fighting|Casino)|Real Casino) Series$", "", base(name))
     t = re.sub(r"^([^-]*), The\b", r"The \1", t)
     t = t.replace("_", "&")
-    if len(t) > NAME_MAX:
+    if len(t) > room:
         t = re.sub(r" Version$", "", t)
-    while len(t) > NAME_MAX and " - " in t:
+    while len(t) > room and " - " in t:
         t = t[:t.rfind(" - ")]
-    return t
+    return t + kind
 
 
 def descr(name, g):
@@ -266,7 +269,7 @@ def lettering(name):
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.load_default(64)
     im = Image.new("RGBA", (2000, 120))
-    ImageDraw.Draw(im).text((20, 20), title_of(name).split(" - ")[0], font=font, fill=(255, 226, 120), stroke_width=2, stroke_fill=(255, 226, 120))
+    ImageDraw.Draw(im).text((20, 20), title_of(base(name)).split(" - ")[0], font=font, fill=(255, 226, 120), stroke_width=2, stroke_fill=(255, 226, 120))
     return im
 
 
@@ -336,7 +339,7 @@ def one(job):
     from PIL import Image
     crcs, name, g, box, logo, spots, art = job
     Image.MAX_IMAGE_PIXELS = None
-    files = {"Descr/%s.txt": descr(name, g).encode("ascii")}
+    files = {}
     if box:
         im = Image.open(box).convert("RGB")
         small = im.resize((116, min(150, round(116 * im.height / im.width))), Image.LANCZOS)
@@ -348,15 +351,15 @@ def one(job):
             files["Images/160/%s." + ext] = encode(small, bits, bits == 4)
             files["Images/Bezels/%s." + ext] = encode(back, bits, True)
         if STATE["sheet"]:
-            back.save(os.path.join(STATE["sheet"], crcs[0] + ".png"))
-    for crc in crcs:
-        for path, data in files.items():
+            back.save(os.path.join(STATE["sheet"], crcs[0][0] + ".png"))
+    for crc, own in crcs:
+        for path, data in [("Descr/%s.txt", descr(own, g).encode("ascii"))] + list(files.items()):
             d, f = os.path.split(path % crc)
             d = os.path.join(STATE["out"], "Metadata", "NGP", d, crc[0])
             os.makedirs(d, exist_ok=True)
             with open(os.path.join(d, f), "wb") as o:
                 o.write(data)
-    return crcs[0], name, bool(box), bool(logo), bool(g and g.get("summary"))
+    return crcs[0][0], name, bool(box), bool(logo), bool(g and g.get("summary"))
 
 
 def make(cache, out, only, sheet, jobs):
@@ -413,11 +416,11 @@ def make(cache, out, only, sheet, jobs):
             for n in link[0].split(","):
                 g = {**games[int(n)], **g}
         else:
-            g = None if link[0] else names.get(norm(t)) or names.get(norm(title_of(name)))
+            g = None if link[0] else names.get(norm(t)) or names.get(norm(title_of(base(name))))
         if not g and link[0] != "-":
             unknown.append(t)
         box = find("Boxarts", name, link[1])
-        todo.setdefault((t, os.path.realpath(box) if box else None), [[], name, g, box, find("Logos", name, link[2])])[0].append(crc)
+        todo.setdefault((t, os.path.realpath(box) if box else None), [[], name, g, box, find("Logos", name, link[2])])[0].append((crc, name))
     if unknown:
         print("not on IGDB:", ", ".join(sorted(set(unknown))))
 

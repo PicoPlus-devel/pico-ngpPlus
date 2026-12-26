@@ -11,7 +11,7 @@
 # v0.1 Release notes
 
 - **Games.** Plays Neo Geo Pocket (`.ngp`) and Neo Geo Pocket Color (`.ngc`) games from the SD card. A BIOS file is not needed. Games are not included.
-- **Pico and Pico 2.** Runs on boards with an RP2040 or an RP2350. On a board without PSRAM the game has to fit in the flash memory: a Pico with 2 MB of flash holds games of up to about 1.4 MB.
+- **Pico and Pico 2.** Runs on boards with an RP2040 or an RP2350. On a board without PSRAM the game has to fit in the flash memory: a Pico with 2 MB of flash holds games of up to 1 MB, a Pico 2 with 4 MB games of up to 2 MB.
 - **Saves.** Games save to the SD card as they do to their own cartridge. In addition, the state of a game can be saved and loaded at any moment.
 - **Picture size.** Normal or 3x, on RP2350 boards with HSTX video and on LCD screens.
 - **Bezels, box art and game info.** With the metadata pack on the SD card, the menu shows the box art and a description of each game. On RP2350 boards each game also has its own bezel. *Border Mode* in the settings menu switches to a drawing of the console.
@@ -114,7 +114,7 @@ For more info about the Murmulator see this website: https://murmulator.ru/ and 
 
 | Board | Binary |
 |:--|:--|
-| Pico/Pico w | [picoNGPPlus_MurmulatorM2_arm.uf2](https://github.com/PicoPlus-devel/pico-ngpPlus/releases/latest/download/picoNGPPlus_MurmulatorM2_arm.uf2) |
+| Murmulator M2 (RP2350) | [picoNGPPlus_MurmulatorM2_arm.uf2](https://github.com/PicoPlus-devel/pico-ngpPlus/releases/latest/download/picoNGPPlus_MurmulatorM2_arm.uf2) |
 
 ### Olimex RP2040-PICO-PC
 

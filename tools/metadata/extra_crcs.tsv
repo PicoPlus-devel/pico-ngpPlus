@@ -1,45 +1,79 @@
-# For tools/mkmetadata.py: CRC32 and name of game files in circulation that No-Intro lists with another CRC32.
+# For tools/mkmetadata.py: CRC32 and name of game files in circulation that No-Intro lists with another CRC32 or not at all.
+# (Beta), (Demo) and (English translation) in a name are shown behind the title.
 12AFACB0	Bakumatsu Rouman Tokubetsu Hen - Gekka no Kenshi - Tsuki ni Saku Hana, Chiri Yuku Hana (Japan).ngc
 4781AE84	Baseball Stars - Pocket Sports Series (Japan, Europe) (En,Ja).ngp
 FFA7E88D	Baseball Stars Color - Pocket Sports Series (World) (En,Ja).ngc
+16B0BE9B	Big Bang Pro Wrestling (Japan) (En) (Beta).ngc
 B783C372	Big Bang Pro Wrestling (Japan) (En,Ja).ngc
+C6FB900F	Biomotor Unitron (Japan) (Beta).ngc
 ECEE99F3	Biomotor Unitron (Japan).ngc
+78A1361D	Bust-A-Move Pocket (USA) (Beta).ngc
 85FE6AE3	Bust-A-Move Pocket (USA).ngc
 833F9C22	Cool Boarders Pocket (Japan, Europe) (En,Ja).ngc
+C9C631CA	Cool Cool Jam (Japan) (English translation).ngc
 4FDA5D8A	Cool Cool Jam (Japan).ngc
 6F353F34	Dark Arms - Beast Buster 1999 (World) (En,Ja).ngc
+A3C89788	Delta Warp (Japan) (En,Ja) (Beta).ngc
+ADD4FDFF	Delta Warp (Japan) (En,Ja).ngc
 EFECB4B8	Delta Warp - RetroHQ Fixed (Japan) (En,Ja).ngc
+165FE891	Densetsu no Ogre Battle Gaiden - Zenobia no Ouji (Japan) (English translation).ngc
+4C1025F6	Densetsu no Ogre Battle Gaiden - Zenobia no Ouji (Japan) (English translation).ngc
+2FC4623E	Densha de Go! 2 on Neo Geo Pocket (Japan) (Beta).ngc
 D5CED9E9	Densha de Go! 2 on Neo Geo Pocket (Japan).ngc
+D9817A88	Dive Alert - Burn Hen (Japan) (Beta).ngc
 A9119B5A	Fatal Fury F-Contact - Pocket Fighting Series (World) (En,Ja).ngc
+364DE6B4	Kikou Seiki Unitron - Sono Tsuide. Hikari Umareru Chi Yori. (Japan) (English translation).ngc
 84580D66	Kikou Seiki Unitron - Sono Tsuide. Hikari Umareru Chi Yori. (Japan).ngc
+2660BFC4	King of Fighters R-1 - Pocket Fighting Series (Japan) (Demo).ngp
 47E490A2	King of Fighters R-2 - Pocket Fighting Series (World) (En,Ja).ngc
 94FCFD1E	Last Blade, The - Beyond the Destiny (USA, Europe).ngc
+D671F957	Magical Drop Pocket (Japan) (Beta).ngc
 6C465716	Magical Drop Pocket (Japan).ngc
 72184DE7	Magical Drop Pocket (USA, Europe).ngc
 CB42CFA4	Melon-chan no Seichou Nikki (Japan).ngp
 A7926E90	Memories Off - Pure (Japan).ngc
 4FF91807	Metal Slug - 1st Mission (World) (En,Ja).ngc
+8B1647D4	Metal Slug - 2nd Mission (World) (En,Ja) (Beta).ngc
 AC549144	Metal Slug - 2nd Mission (World) (En,Ja).ngc
+7FE6D50E	Mizuki Shigeru no Youkai Shashinkan (Japan) (English translation).ngc
 0A2A2F28	Neo 21 - Pocket Casino Series (World).ngc
+80880498	Neo Baccarat - Pocket Casino Series (Japan, Europe) (Beta).ngc
 5C067579	Neo Cherry Master - Real Casino Series (Japan) (En,Ja).ngp
+939A9912	Neo Cherry Master Color - Pocket Casino Series (World) (En,Ja) (Beta).ngc
 A6DCA584	Neo Cherry Master Color - Pocket Casino Series (World) (En,Ja).ngc
 5A053559	Neo Derby Champ Daiyosou (Japan).ngc
 F4D78F12	Neo Poke Pro Yakyuu (Japan).ngc
+9DCA6ED6	Neo Turf Masters (World) (En,Ja) (Beta).ngc
 317A66D2	Neo Turf Masters (World) (En,Ja).ngc
+6672D6E6	Nige-ron-pa (Japan) (English translation).ngc
 3CC3E269	Nige-ron-pa (Japan).ngc
 59AB1E0F	Oekaki Puzzle (Japan).ngc
-78ACDBCB	PP-AA01 - Pusher - Program - Hontai Controller Gawa (Japan).ngc
 C56EF8C3	Pachi-Slot Aruze Oukoku Pocket - Azteca (Japan).ngc
+CFD1C8F2	Pachi-Slot Aruze Oukoku Pocket - Hanabi (Japan) (Beta).ngc
 C3D6B28B	Pachinko Hisshou Guide - Pocket Parlor (Japan).ngc
+F2284A95	Party Mail (Japan) (Beta).ngc
 67E6DC56	Picture Puzzle (USA, Europe).ngc
 20F09880	Pocket Reversi (Europe).ngc
 FB0B55B8	Pocket Reversi (Japan).ngc
 89410850	Pocket Tennis - Pocket Sports Series (Japan, Europe) (En,Ja).ngp
 D8590B96	Pocket Tennis Color - Pocket Sports Series (World) (En,Ja).ngc
+78ACDBCB	PP-AA01 - Pusher - Program - Hontai Controller Gawa (Japan).ngc
 5C649D1E	Puyo Pop (World) (En,Ja).ngc
+E3D9F38E	Puzzle Bobble Mini (Japan, Europe) (En,Ja) (Beta).ngc
 E69EAE3E	Puzzle Bobble Mini (Japan, Europe).ngc
+16A98AC4	Rockman - Battle & Fighters (Japan) (Beta).ngc
+373E9E15	Rockman - Battle & Fighters (Japan) (English translation).ngc
+65985356	Rockman - Battle & Fighters (Japan) (English translation).ngc
 9C861E49	Rockman - Battle & Fighters (Japan).ngc
-6A9FFA47	SNK Gals' Fighters (Japan).ngc
-B173030A	SNK vs. Capcom - The Match of the Millennium (World) (En,Ja).ngc
 4F7FB156	Samurai Shodown! 2 - Pocket Fighting Series (World) (En,Ja).ngc
+79620C3F	Shanghai Mini (Japan) (En,Ja) (Beta).ngc
+920AF0ED	Shanghai Mini (USA) (En,Ja) (Beta).ngc
+6A9FFA47	SNK Gals' Fighters (Japan).ngc
+0CC88D96	SNK vs. Capcom - Card Fighters 2 - Expand Edition (Japan) (English translation).ngc
+37CAC3F1	SNK vs. Capcom - Card Fighters 2 - Expand Edition (Japan) (English translation).ngc
+E70E3F1A	SNK vs. Capcom - Gekitotsu Card Fighters - SNK Supporter Version (Japan) (Beta).ngc
+4A41A56E	SNK vs. Capcom - Gekitotsu Card Fighters (Japan) (Demo).ngc
+B173030A	SNK vs. Capcom - The Match of the Millennium (World) (En,Ja).ngc
+45FC3BCA	Sonic The Hedgehog - Pocket Adventure (World) (Beta).ngc
+622176CE	Sonic The Hedgehog - Pocket Adventure (World) (Demo).ngc
 356F0849	Sonic The Hedgehog - Pocket Adventure (World).ngc
