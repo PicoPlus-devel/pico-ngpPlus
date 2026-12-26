@@ -234,7 +234,7 @@ In a game, Button1 is the A button of the console and Button2 its B button, so t
 On RP2350 boards the menu is graphical. RP2040 boards have a text menu with the same functions and the same buttons.
 
 - The list shows the box art and details of the selected game. This requires the [metadata pack](#using-metadata); without it a placeholder with the name and size of the game is shown.
-- The settings, save states and messages open in a panel. During a game, the game remains visible around and through the panel. **Border Mode** is called **Border** there.
+- The settings, save states, controller test and messages open in a panel. During a game, the game remains visible around and through the panel. **Border Mode** is called **Border** there.
 - The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. RP2040 boards have *Menu Font Color* and *Menu Font Back Color* instead.
 - A short tune is played with the splash screen. On HDMI and DVI it starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune.
 
