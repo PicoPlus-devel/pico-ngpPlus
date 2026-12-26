@@ -109,6 +109,9 @@ add_executable(${projectname}
     ngp/tlcs900h.c
     ngp/z80/z80.c
 )
+if(NOT PICO_PLATFORM STREQUAL "rp2040")
+    target_sources(${projectname} PRIVATE splash_gfx.cpp) # the splash of the graphical menu
+endif()
 # The core works with overlapping views of the CPU registers. The Z80 is third-party code.
 set_source_files_properties(ngp/tlcs900h.c ngp/ngp_mem.c PROPERTIES COMPILE_OPTIONS "-fno-strict-aliasing")
 set_source_files_properties(ngp/z80/z80.c PROPERTIES COMPILE_OPTIONS "-fno-strict-aliasing;-w")
@@ -342,6 +345,7 @@ target_include_directories(${projectname}
 
 add_subdirectory(pico_lib/dvi)
 add_subdirectory(pico_lib/util)
+set(FRENS_GFX_MENU 1) # the graphical menu, on the RP2350 (pico_shared/menu_gfx.h)
 add_subdirectory(pico_shared)
 add_subdirectory(tusb_xinput xinput_host)
 target_link_options(${projectname} PRIVATE -Xlinker --print-memory-usage --data-sections)

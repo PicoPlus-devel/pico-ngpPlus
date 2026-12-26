@@ -223,9 +223,20 @@ In a game, Button1 is the A button of the console and Button2 its B button, so t
 - Button1 : Back to parent folder.
 - Button3 : Open the [recently played list](#recently-played-games).
 - START: Show metadata and box art (when available).
-- SELECT: Opens a setting menu. Here you can change settings like screen mode, scanlines, framerate display, menu colors, the overscan fix for the menus, [USB drive mode](#usb-drive-mode) and other board specific settings. Settings can also be changed in-game by pressing some button combinations as explained below. The settings menu can also be opened in-game.
+- SELECT: Opens a setting menu. Here you can change settings like screen mode, scanlines, framerate display, the colors of the menu, the overscan fix for the menus, [USB drive mode](#usb-drive-mode) and other board specific settings. Settings can also be changed in-game by pressing some button combinations as explained below. The settings menu can also be opened in-game.
 
-**Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. The color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is selected.
+**Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. On RP2040 boards, the color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is selected.
+
+### Graphical menu (RP2350)
+
+![The graphical menu: list of games, game information, settings during a game and splash screen](assets/screenshots/menu.png)
+
+On RP2350 boards the menu is graphical. RP2040 boards have a text menu with the same functions and the same buttons.
+
+- The list shows the box art and details of the selected game. This requires the [metadata pack](#using-metadata); without it a placeholder with the name and size of the game is shown.
+- The settings, save states and messages open in a panel. During a game, the game remains visible around and through the panel. **Border Mode** is called **Border** there.
+- The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. RP2040 boards have *Menu Font Color* and *Menu Font Back Color* instead.
+- A short tune is played with the splash screen. On HDMI and DVI it starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune.
 
 ## Recently played games
 
@@ -317,7 +328,7 @@ Download the metadata pack from the [releases page](https://github.com/PicoPlus-
   - Extract the zip contents to the **root of the SD card**.
   - In the menu:
     - Highlight a game and press **START** → show cover art and metadata.
-    - Press **SELECT** → show full game description.
+    - The full description: on RP2350 boards UP/DOWN scrolls it by a line and LEFT/RIGHT by a page, on RP2040 boards **SELECT** shows it.
     - Press **Button1** → return to menu.
     - Press **START** or **Button2** → start the game.
   - In a game, **Border Mode** in the settings menu selects the bezel: **Game-Specific** or **Neo Geo Pocket Console**. A game without its own bezel shows the console.
@@ -332,7 +343,7 @@ The bezels of three other games:
 | ------- | ------ | ------ |
 | <img src="assets/screenshots/bezel_samurai.png" width="320" alt="Samurai Shodown! 2 with its bezel"> | <img src="assets/screenshots/bezel_kof.png" width="320" alt="King of Fighters R-2 with its bezel"> | <img src="assets/screenshots/bezel_crush.png" width="320" alt="Crush Roller with its bezel"> |
 
-The files are named after the CRC32 checksum of the game, in `/Metadata/NGP`. `tools/mkmetadata.py` makes the pack from the sources listed under [Credits](#credits). For the game information it needs the Client ID and secret of an [IGDB](https://api-docs.igdb.com/) account, which are passed as environment variables.
+The files are named after the CRC32 checksum of the game, in `/Metadata/NGP`. On RP2350 boards the menu keeps the checksums it has calculated in `/Metadata/NGP/romcrc.dat` (64.5 KB), so a game is read only once. The file can be deleted at any time; it is then created again. `tools/mkmetadata.py` makes the pack from the sources listed under [Credits](#credits). For the game information it needs the Client ID and secret of an [IGDB](https://api-docs.igdb.com/) account, which are passed as environment variables.
 
 ## Building from source
 
@@ -371,4 +382,4 @@ The project is available under the GNU General Public License version 3, see [LI
 
 ### Use of AI
 
-The changes to the emulation core, the video and sound, the board glue, the drawings, the metadata tools, the host program and the documentation were developed by Frank Hoedemakers with the help of [Anthropic Claude](https://www.anthropic.com/claude) (Opus 5.6).
+The changes to the emulation core, the video and sound, the board glue, the graphical menu with its splash picture and tune, the drawings, the metadata tools, the host program and the documentation were developed by Frank Hoedemakers with the help of [Anthropic Claude](https://www.anthropic.com/claude) (Opus 5.6).
