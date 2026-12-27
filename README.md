@@ -233,7 +233,7 @@ In a game, Button1 is the A button of the console and Button2 its B button, so t
 
 On RP2350 boards the menu is graphical. RP2040 boards have a text menu with the same functions and the same buttons.
 
-- The list shows the box art and details of the selected game. This requires the [metadata pack](#using-metadata); without it a placeholder with the name and size of the game is shown.
+- The list shows the box art and details of the selected game. This requires the [metadata pack](#using-metadata); without it a QR code with the download link of the pack is shown. With **Box art in list** in the settings menu turned off, the list uses the full width of the screen; START still shows the game information.
 - The settings, the screens opened from them, the save states and messages open in a panel. During a game, the game remains visible around and through the panel. **Border Mode** is called **Border** there.
 - The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. RP2040 boards have *Menu Font Color* and *Menu Font Back Color* instead.
 - A short tune is played with the splash screen. On HDMI and DVI it starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune.
@@ -325,7 +325,7 @@ Games that save to their own cartridge do so on the SD card, in `/SAVES`. The fi
 Download the metadata pack from the [releases page](https://github.com/PicoPlus-devel/pico-ngpPlus/releases/latest/download/NGPMetadata.zip). It contains box art, game info and a bezel for each game. The menu shows the box art and game info of the selected game. When the screensaver is started, random box art is shown. In a game, the bezel is shown around the picture on RP2350 boards.
 
 - Download pack [here](https://github.com/PicoPlus-devel/pico-ngpPlus/releases/latest/download/NGPMetadata.zip).
-  - Extract the zip contents to the **root of the SD card**.
+  - Extract the zip contents to the **root of the SD card**. Use a card reader for this: the pack consists of thousands of small files, and copying them in [USB drive mode](#usb-drive-mode) takes a very long time.
   - In the menu:
     - Highlight a game and press **START** → show cover art and metadata.
     - The full description: on RP2350 boards UP/DOWN scrolls it by a line and LEFT/RIGHT by a page, on RP2040 boards **SELECT** shows it.

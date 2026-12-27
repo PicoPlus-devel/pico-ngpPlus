@@ -15,7 +15,7 @@
 - **Saves.** Games save to the SD card as they do to their own cartridge. In addition, the state of a game can be saved and loaded at any moment.
 - **Picture size.** Normal or 3x, on RP2350 boards with HSTX video and on LCD screens.
 - **Bezels, box art and game info.** With the metadata pack on the SD card, the menu shows the box art and a description of each game. On RP2350 boards each game also has its own bezel. *Border Mode* in the settings menu switches to a drawing of the console.
-- **Graphical menu.** On RP2350 boards the menu shows the box art and details of the selected game beside the list. The settings open over the running game, and there are three color themes. Boards with an RP2040 have a text menu.
+- **Graphical menu.** On RP2350 boards the menu shows the box art and details of the selected game beside the list. Without the metadata pack, a QR code leads to its download. The settings open over the running game, and there are three color themes. Boards with an RP2040 have a text menu.
 - **Language.** The console can be set to English or Japanese. Some games follow this setting.
 
 <a name="downloads___"></a>
