@@ -227,6 +227,10 @@ In a game, Button1 is the A button of the console and Button2 its B button, so t
 
 **Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. On RP2040 boards, the color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is selected.
 
+**Reboot** in the settings menu restarts the board. During a game the button must be pressed twice, because progress that has not been saved is lost. The entry is not present when running under pico-bootLoader, where **Return to boot loader** does the same.
+
+**System info** in the settings menu, on RP2350 boards with the graphical menu, shows the version, the board the program was built for (its name and `HW_CONFIG` number), a QR code that links to this repository, and the available space and size of the SD card, the flash memory and, when it is fitted, PSRAM. The available flash memory is the room for a game, whether or not a game is stored there.
+
 ### Graphical menu (RP2350)
 
 ![The graphical menu: list of games, game information, settings during a game and splash screen](assets/screenshots/menu.png)
@@ -234,9 +238,10 @@ In a game, Button1 is the A button of the console and Button2 its B button, so t
 On RP2350 boards the menu is graphical. RP2040 boards have a text menu with the same functions and the same buttons.
 
 - The list shows the box art and details of the selected game. This requires the [metadata pack](#using-metadata); without it a QR code with the download link of the pack is shown. With **Box art in list** in the settings menu turned off, the list uses the full width of the screen; START still shows the game information.
-- The settings, the screens opened from them, the save states and messages open in a panel. During a game, the game remains visible around and through the panel. **Border Mode** is called **Border** there.
+- The settings, the screens opened from them, the save states and messages open in a panel. During a game, the game remains visible around and through the panel. **Border Mode** is called **Border** there. It is listed under *Emulator specific*, with the **Picture size** and the **Language**.
 - The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. RP2040 boards have *Menu Font Color* and *Menu Font Back Color* instead.
-- A short tune is played with the splash screen. On HDMI and DVI it starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune.
+- A short tune is played with the splash screen. On HDMI and DVI it starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune. The tune can be turned off with **Startup tune** in the settings menu.
+- With **Button clicks** in the settings menu, a short click is heard when a button is pressed in the menu. It is off by default.
 
 ## Recently played games
 
