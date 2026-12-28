@@ -269,7 +269,7 @@ static void applyZoom(bool on)
         printf("Picture size 3x does not fit\n");
 #endif
 #if FRENS_LCD || FRENS_LCD_LINES
-    fpsX = big ? LEFTMARGIN + 8 : FPS_X; // only the picture itself is on the screen
+    fpsX = big ? LEFTMARGIN + 8 : FPS_X; // the part beside the picture is not sent with every frame
 #else
     fpsX = big ? 4 : FPS_X;
 #endif
@@ -294,6 +294,11 @@ static void loadoverlay()
     if (!Frens::isFrameBufferUsed())
         return;
     const char *console = (const char *)(HSTX ? EmuOverlay_555 : EmuOverlay_444);
+    if (settings.flags.borderMode == FrensSettings::NOBORDER)
+    {
+        Frens::clearOverLay();
+        return;
+    }
     if (settings.flags.borderMode == FrensSettings::DEFAULTBORDER)
     {
         Frens::loadOverLay(nullptr, console);
@@ -751,17 +756,20 @@ static void readControllers()
 // ---- frames --------------------------------------------------------------------------------
 
 // Back in the game after a menu
-static void backInGame()
+static void backInGame(bool start = false)
 {
+#if FRENS_VIDEO_FB_ALWAYS
+    if (start)
+        memset(Frens::Video::fbBase(), 0, SCREENWIDTH * SCREENHEIGHT * sizeof(uint16_t)); // the last of the menu
+#endif
+    if (!reset)
+        applyZoom(true); // before the bezel, so that it does not show at another size first
     loadoverlay();
 #if !FRENS_VIDEO_FB_ALWAYS && !NGP_OWN_PICTURE
     clearLines = 2 * NGP_HEIGHT;
 #endif
     if (!reset)
-    {
         startStream();
-        applyZoom(true);
-    }
 }
 
 int ProcessAfterFrameIsRendered(bool frommenu)
@@ -881,7 +889,7 @@ int ProcessAfterFrameIsRendered(bool frommenu)
 
 static void __not_in_flash_func(process)()
 {
-    backInGame();
+    backInGame(true);
     while (!reset)
     {
         Frens::PaceFrames60fps(false);
