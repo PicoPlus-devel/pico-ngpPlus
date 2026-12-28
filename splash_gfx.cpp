@@ -23,6 +23,7 @@ void splashPage(MenuGfx::Splash &page)
         {"3D case, art & metadata", "DynaMight"},
     };
     page.picture = &splashPicture;
+    page.clip = &splashPictureClip;
     page.title = "Pico-NGP+";
     page.subtitle = "Neo Geo Pocket (Color)";
     page.credits = credits;
