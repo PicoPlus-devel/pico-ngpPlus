@@ -185,7 +185,7 @@ Games run at full speed on the original Pico, in color and with sound. There are
 
 - **Size of the games.** With 2 MB of flash, a Pico holds games of up to 1 MB. Games that do not fit are left out of the list in the menu.
 - **No bezels.** The RP2040 does not have enough memory for a bezel around the picture. Box art and game info are shown in the menu.
-- **Red flicker in the menu.** On boards with HDMI, red lines can flash briefly while the menu is shown. This is harmless and does not happen during a game.
+- **Black picture.** On boards with HDMI, the picture can turn black for a moment when a game starts or ends, or when the settings menu is opened or closed. This is harmless.
 
 RP2040 images are the ones without `pico2` in the file name:
 
