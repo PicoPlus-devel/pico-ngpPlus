@@ -70,7 +70,7 @@ The binary specific for your configuration and the optional PCB Gerber files can
 
 The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) is a 320x240 display that plugs onto the Fruit Jam and is used instead of a monitor. There is no HDMI output. Flash `picoNGPPlus_AdafruitFruitJamTouchDeck_arm_piousb.uf2` instead of the Fruit Jam binary.
 
-- Games start at **3x**, where HDMI boards start at Normal. **Picture size** sets the size as on HDMI, scaled to the smaller display: **Normal** shows the game at its original size with the bezel around it, **3x** at 1.5 times its size, which fills most of the display. A size once chosen is saved on the SD card and also applies when the card is used in an HDMI board. The bezel remains visible beside an enlarged picture, and the frame rate is then shown in the top left corner of the game picture.
+- Games start at **3x**, where HDMI boards start at Normal. **Picture size** sets the size as on HDMI, scaled to the smaller display: **Normal** shows the game at its original size with the bezel around it, **3x** at 1.5 times its size, which fills most of the display. A size once chosen is saved on the SD card and also applies when the card is used in an HDMI board. Beside an enlarged picture the display shows a narrow bezel: the artwork of the game's own bezel, or the name of the console. The frame rate is then shown in the top left corner of the game picture.
 - Screen Mode, Scanline Type, Display Mode, External Audio and Overscan fix in menu are not offered: the display has no scanlines and no overscan, and sound always comes from the speaker or the headphone jack of the Fruit Jam. SELECT + UP/DOWN has no effect.
 - The touch screen and the buttons of the Touch Deck are not used.
 - The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the emulator's log messages, and in [USB drive mode](#usb-drive-mode) also as a drive.
@@ -303,7 +303,7 @@ On the Fruit Jam with the [Touch Deck](#fruit-jam-touch-deck) (HW_CONFIG 19), th
 - START + DOWN: Save the state of the game.
 - START + Button2: Toggle framerate display.
 - SELECT + UP/SELECT + DOWN: switches screen modes. No effect on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
-- **Boards with HSTX video, the Fruit Jam Touch Deck and the PicoPocket only**: SELECT + Button1 or Button2: Switch the picture size between Normal and 3x. The size can also be set under *Picture size* in the settings menu.
+- **Boards with HSTX video, the Fruit Jam Touch Deck and the PicoPocket only**: SELECT + Button1 or Button2: Switch the picture size between Normal and 3x. The size can also be set under *Picture size* in the settings menu. On RP2350 boards a narrow bezel is shown beside the game at 3x: the artwork of the game's own bezel, or the name of the console.
 - **Pimoroni Pico DV Demo Base only**: SELECT + LEFT: Switch audio output to the connected speakers on the line-out jack of the Pimoroni Pico DV Demo Base. The speaker setting will be remembered when the emulator is restarted.
 - **Fruit Jam, Olimex RP2040-PICO-PC and PicoPocket**: START + LEFT/RIGHT: Adjust the volume of the speaker or audio jack. *Volume* in the settings menu sets it as well; a short tune plays while it is selected.
 - **Fruit Jam Only**

@@ -98,6 +98,13 @@ const uint8_t g_available_screen_modes_ngp[] = {
 
 extern const unsigned char EmuOverlay_444[];
 extern const unsigned char EmuOverlay_555[];
+#if HSTX && HSTX_ZOOM
+#include "side_bezel.h"
+extern "C" const side_bezel_t SideBezelNGP;
+#define SIDE_BEZEL &SideBezelNGP // beside a magnified picture, in place of the console
+#else
+#define SIDE_BEZEL nullptr
+#endif
 
 char *romName;
 bool isFatalError = false;
@@ -301,7 +308,7 @@ static void loadoverlay()
     }
     if (settings.flags.borderMode == FrensSettings::DEFAULTBORDER)
     {
-        Frens::loadOverLay(nullptr, console);
+        Frens::loadOverLay(nullptr, console, SIDE_BEZEL);
         return;
     }
     // The bezel of this game, or the console when the card has none
@@ -309,7 +316,7 @@ static void loadoverlay()
     char crc[9];
     snprintf(crc, sizeof(crc), "%08X", (unsigned)Frens::getCrcOfLoadedRom());
     snprintf(path, sizeof(path), "/metadata/NGP/Images/Bezels/%c/%s%s", crc[0], crc, FILEXTFORSEARCH);
-    Frens::loadOverLay(path, console);
+    Frens::loadOverLay(path, console, SIDE_BEZEL);
 #endif
 }
 
@@ -661,7 +668,7 @@ static void hotkeys(int held, int pushed)
         {
             zoomChoice = !zoomChoice;
             applyZoom(true);
-            loadoverlay(); // the frame rate moves
+            loadoverlay(); // the frame rate moves, and the bezel depends on the size
         }
 #endif
     }
