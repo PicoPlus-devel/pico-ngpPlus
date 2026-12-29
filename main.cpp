@@ -838,7 +838,12 @@ int ProcessAfterFrameIsRendered(bool frommenu)
     if (showSettings)
     {
         showSettings = false;
-        stopStream();
+#if NGP_OWN_PICTURE
+        // The picture of the game stays until the menu takes over, see menuShow() in pico_shared.
+        // Without the memory for both there is a short black picture in between.
+        if (!menuFitsBesidePicture())
+            stopStream();
+#endif
         applyZoom(false); // the menu draws at the normal layout
         ngp_settings_save();
         saveCartridge(romName);
