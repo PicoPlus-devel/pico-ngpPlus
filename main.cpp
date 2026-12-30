@@ -969,6 +969,14 @@ int main()
     {
         if (strlen(selectedRom) == 0 || reset)
         {
+            // Free the previous game before the menu lists the directory: the list leaves out games that
+            // do not fit in the free PSRAM, which would be the 4 MB game that was just played.
+            // Without PSRAM this is an address in flash.
+            if (Frens::isPsramEnabled())
+            {
+                Frens::f_free((void *)ROM_FILE_ADDR);
+                ROM_FILE_ADDR = 0;
+            }
             // Returns with PSRAM only. Without, the Pico restarts with the game in flash.
             menu("Pico-NGP+", ErrorMessage, isFatalError, showSplash, ".ngp .ngc", selectedRom);
         }
