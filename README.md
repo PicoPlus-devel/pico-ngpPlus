@@ -6,9 +6,6 @@ The video output uses the HSTX hardware of the RP2350 where the board configurat
 
 Put the games (`.ngp`, `.ngc`) and the optional [metadata](#using-metadata) on a FAT32 or exFAT formatted SD card. The preferred location for the games is `/roms/NGP`. They can be organized in folders. A menu is displayed on which the game to play is selected. The last 20 games started are kept in a [recently played list](#recently-played-games), one button press away in the menu. A BIOS file is not needed. Games are not part of this repository.
 
-> [!NOTE]
-> The emulator has not been released yet. Until the first release, build it from source, see [Building from source](#building-from-source).
-
 ## Screenshots
 
 Boards with an RP2350 have a [graphical menu](#graphical-menu-rp2350), boards with an RP2040 have a text menu.
@@ -81,7 +78,7 @@ On a board without PSRAM, a game is written to the flash memory before it starts
 | [**Waveshare RP2040-PiZero**](https://www.waveshare.com/rp2040-pizero.htm) | [Setup](https://github.com/PicoPlus-devel/pico-infonesPlus/blob/main/README.md#waveshare-rp2040rp2350-pizero-development-board) |
 | [**PicoPocket**](https://github.com/Megazoids-Hut/PicoPocket) and [**PicoPocket Royale**](https://github.com/Megazoids-Hut/PicoPocket-Royale) handhelds with a Pico | [PicoPocket and PicoPocket Royale](#picopocket-and-picopocket-royale) |
 
-The emulator has been tested on the Raspberry Pi Pico and Pico 2 with the Adafruit breakouts and with the Pimoroni Pico DV Demo Base, on the Adafruit Fruit Jam and on the Fruit Jam Touch Deck. The other configurations are built from the same source, but have not been tested with this emulator yet. Please report any problems.
+The emulator has been tested on the Raspberry Pi Pico and Pico 2 with the Adafruit breakouts and with the Pimoroni Pico DV Demo Base, on the Adafruit Fruit Jam, on the Fruit Jam Touch Deck, on the Waveshare RP2040-PiZero and RP2350-PiZero, on the PCB for the Waveshare RP2350-PiZero, and on the PicoPocket with a Pico 2. The other configurations are built from the same source, but have not been tested with this emulator yet. Please report any problems.
 
 The binary specific for your configuration and the optional PCB Gerber files can be downloaded from the [releases](https://github.com/PicoPlus-devel/pico-ngpPlus/releases/latest) page.
 
