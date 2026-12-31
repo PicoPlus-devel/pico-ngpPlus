@@ -10,11 +10,14 @@
 
 # v0.1 Release notes
 
+![The graphical menu: list of games, game information, settings during a game and splash screen](https://github.com/PicoPlus-devel/pico-ngpPlus/raw/main/assets/screenshots/menu.png)
+
 - **Games.** Plays Neo Geo Pocket (`.ngp`) and Neo Geo Pocket Color (`.ngc`) games from the SD card. A BIOS file is not needed. Games are not included.
 - **Pico and Pico 2.** Runs on boards with an RP2040 or an RP2350. On a board without PSRAM the game has to fit in the flash memory: a Pico with 2 MB of flash holds games of up to 1 MB, a Pico 2 with 4 MB games of up to 2 MB.
 - **Saves.** Games save to the SD card as they do to their own cartridge. In addition, the state of a game can be saved and loaded at any moment.
 - **Picture size.** Normal or 3x, on RP2350 boards with HSTX video and on LCD screens.
-- **Bezels, box art and game info.** With the metadata pack on the SD card, the menu shows the box art and a description of each game. On RP2350 boards each game also has its own bezel. *Border Mode* in the settings menu switches to a drawing of the console.
+- **Bezels, box art and game info.** With the metadata pack on the SD card, the menu shows the box art and a description of each game. On RP2350 boards each game also has its own bezel. *Border Mode* in the settings menu switches to a drawing of the console, or turns the bezel off.
+- **Graphical menu.** On RP2350 boards the menu shows the box art and details of the selected game beside the list. Without the metadata pack, a QR code leads to its download. The settings open over the running game, and there are three color themes. *System info* in the settings shows the version, the board configuration, the available space on the SD card, in flash memory, in SRAM and in PSRAM, and a QR code with the link to GitHub. The tune of the splash screen can be turned off, and the menu can click when a button is pressed. Boards with an RP2040 have a text menu.
 - **Language.** The console can be set to English or Japanese. Some games follow this setting.
 
 <a name="downloads___"></a>

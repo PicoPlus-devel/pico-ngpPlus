@@ -98,6 +98,13 @@ const uint8_t g_available_screen_modes_ngp[] = {
 
 extern const unsigned char EmuOverlay_444[];
 extern const unsigned char EmuOverlay_555[];
+#if HSTX && HSTX_ZOOM
+#include "side_bezel.h"
+extern "C" const side_bezel_t SideBezelNGP;
+#define SIDE_BEZEL &SideBezelNGP // beside a magnified picture, in place of the console
+#else
+#define SIDE_BEZEL nullptr
+#endif
 
 char *romName;
 bool isFatalError = false;
@@ -269,7 +276,7 @@ static void applyZoom(bool on)
         printf("Picture size 3x does not fit\n");
 #endif
 #if FRENS_LCD || FRENS_LCD_LINES
-    fpsX = big ? LEFTMARGIN + 8 : FPS_X; // only the picture itself is on the screen
+    fpsX = big ? LEFTMARGIN + 8 : FPS_X; // the part beside the picture is not sent with every frame
 #else
     fpsX = big ? 4 : FPS_X;
 #endif
@@ -294,9 +301,14 @@ static void loadoverlay()
     if (!Frens::isFrameBufferUsed())
         return;
     const char *console = (const char *)(HSTX ? EmuOverlay_555 : EmuOverlay_444);
+    if (settings.flags.borderMode == FrensSettings::NOBORDER)
+    {
+        Frens::clearOverLay();
+        return;
+    }
     if (settings.flags.borderMode == FrensSettings::DEFAULTBORDER)
     {
-        Frens::loadOverLay(nullptr, console);
+        Frens::loadOverLay(nullptr, console, SIDE_BEZEL);
         return;
     }
     // The bezel of this game, or the console when the card has none
@@ -304,7 +316,7 @@ static void loadoverlay()
     char crc[9];
     snprintf(crc, sizeof(crc), "%08X", (unsigned)Frens::getCrcOfLoadedRom());
     snprintf(path, sizeof(path), "/metadata/NGP/Images/Bezels/%c/%s%s", crc[0], crc, FILEXTFORSEARCH);
-    Frens::loadOverLay(path, console);
+    Frens::loadOverLay(path, console, SIDE_BEZEL);
 #endif
 }
 
@@ -656,7 +668,7 @@ static void hotkeys(int held, int pushed)
         {
             zoomChoice = !zoomChoice;
             applyZoom(true);
-            loadoverlay(); // the frame rate moves
+            loadoverlay(); // the frame rate moves, and the bezel depends on the size
         }
 #endif
     }
@@ -751,17 +763,20 @@ static void readControllers()
 // ---- frames --------------------------------------------------------------------------------
 
 // Back in the game after a menu
-static void backInGame()
+static void backInGame(bool start = false)
 {
+#if FRENS_VIDEO_FB_ALWAYS
+    if (start)
+        memset(Frens::Video::fbBase(), 0, SCREENWIDTH * SCREENHEIGHT * sizeof(uint16_t)); // the last of the menu
+#endif
+    if (!reset)
+        applyZoom(true); // before the bezel, so that it does not show at another size first
     loadoverlay();
 #if !FRENS_VIDEO_FB_ALWAYS && !NGP_OWN_PICTURE
     clearLines = 2 * NGP_HEIGHT;
 #endif
     if (!reset)
-    {
         startStream();
-        applyZoom(true);
-    }
 }
 
 int ProcessAfterFrameIsRendered(bool frommenu)
@@ -830,7 +845,12 @@ int ProcessAfterFrameIsRendered(bool frommenu)
     if (showSettings)
     {
         showSettings = false;
-        stopStream();
+#if NGP_OWN_PICTURE
+        // The picture of the game stays until the menu takes over, see menuShow() in pico_shared.
+        // Without the memory for both there is a short black picture in between.
+        if (!menuFitsBesidePicture())
+            stopStream();
+#endif
         applyZoom(false); // the menu draws at the normal layout
         ngp_settings_save();
         saveCartridge(romName);
@@ -881,7 +901,7 @@ int ProcessAfterFrameIsRendered(bool frommenu)
 
 static void __not_in_flash_func(process)()
 {
-    backInGame();
+    backInGame(true);
     while (!reset)
     {
         Frens::PaceFrames60fps(false);
@@ -949,6 +969,14 @@ int main()
     {
         if (strlen(selectedRom) == 0 || reset)
         {
+            // Free the previous game before the menu lists the directory: the list leaves out games that
+            // do not fit in the free PSRAM, which would be the 4 MB game that was just played.
+            // Without PSRAM this is an address in flash.
+            if (Frens::isPsramEnabled())
+            {
+                Frens::f_free((void *)ROM_FILE_ADDR);
+                ROM_FILE_ADDR = 0;
+            }
             // Returns with PSRAM only. Without, the Pico restarts with the game in flash.
             menu("Pico-NGP+", ErrorMessage, isFatalError, showSplash, ".ngp .ngc", selectedRom);
         }

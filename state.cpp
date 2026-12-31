@@ -108,6 +108,14 @@ static size_t heapLeft()
     return (size_t)(&__StackLimit - &end) - mi.arena + mi.keepcost;
 }
 
+#if NGP_OWN_PICTURE
+// The settings menu needs about 10 KB
+bool menuFitsBesidePicture()
+{
+    return heapLeft() >= 16 * 1024;
+}
+#endif
+
 extern "C" void *ngp_flash_alloc(size_t size)
 {
     size += sizeof(uint32_t);

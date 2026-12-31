@@ -16,6 +16,7 @@ int Emulator_LoadState(const char *path);
 // The game's own saves, which it writes into its cartridge: /SAVES/<rom>.ngf
 void loadCartridgeSave(const char *rom);
 void saveCartridge(const char *rom);
+bool menuFitsBesidePicture(); // the settings menu, while the picture of the game stays in memory
 
 // Releases the memory of the changed cartridge pages, after a game
 void freeCartridgePages();

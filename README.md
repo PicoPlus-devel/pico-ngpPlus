@@ -9,6 +9,27 @@ Put the games (`.ngp`, `.ngc`) and the optional [metadata](#using-metadata) on a
 > [!NOTE]
 > The emulator has not been released yet. Until the first release, build it from source, see [Building from source](#building-from-source).
 
+## Screenshots
+
+Boards with an RP2350 have a [graphical menu](#graphical-menu-rp2350), boards with an RP2040 have a text menu.
+
+| RP2040 | RP2350 |
+|:--:|:--:|
+| <img src="assets/screenshots/list_rp2040.png" width="400" alt="RP2040: the list of games as text, with Crush Roller selected"> | <img src="assets/screenshots/list_rp2350.png" width="400" alt="RP2350: the list of games, with the box art and details of Metal Slug - 1st Mission beside it"> |
+| Game list | Game list with box art |
+| <img src="assets/screenshots/settings_rp2040.png" width="400" alt="RP2040: the settings menu during a game"> | <img src="assets/screenshots/settings_rp2350.png" width="400" alt="RP2350: the settings menu over a running game"> |
+| Settings during a game | Settings over the running game |
+| <img src="assets/screenshots/splash_rp2040.png" width="400" alt="RP2040: the splash screen with the credits"> | <img src="assets/screenshots/splash_rp2350.png" width="400" alt="RP2350: the splash screen, with a game playing on a Neo Geo Pocket"> |
+| Splash screen | Splash screen |
+
+## Getting started
+
+1. **Choose a configuration.** The possible configurations are listed under [Hardware](#hardware), each with a link to its setup instructions. The memory of the board determines how large a game can be; the same section gives the sizes.
+2. **Flash the emulator.** Download the `.uf2` for your configuration from the [Releases](https://github.com/PicoPlus-devel/pico-ngpPlus/releases/latest) page; the table at the end of that page gives the file name for each board. Hold BOOTSEL, connect the board over USB, and copy the `.uf2` onto the `RP2350` drive that appears; on an RP2040 board, the drive is named `RPI-RP2`.
+3. **Prepare the SD card.** Format a microSD card as FAT32 (recommended) or exFAT and copy the games (`.ngp`, `.ngc`) to `/roms/NGP`. Subfolders are supported. A BIOS file is not needed. The games are not part of this project, and holding the rights to them is the user's responsibility.
+4. **Add metadata (optional).** The metadata pack adds box art and information about the games; see [Using metadata](#using-metadata).
+5. **Play.** Insert the card, connect a controller and power on the board. In the menu, **UP** and **DOWN** choose a game, **A** starts it, **START** shows information about it, and **SELECT** opens the settings menu. During a game, **SELECT** + **START** opens the settings menu, which also has the entry to quit the game. Quit the game before switching off the board: saves are written to the SD card at that moment.
+
 ## System requirements - What do you need?
 
 > [!NOTE]
@@ -70,7 +91,7 @@ The binary specific for your configuration and the optional PCB Gerber files can
 
 The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) is a 320x240 display that plugs onto the Fruit Jam and is used instead of a monitor. There is no HDMI output. Flash `picoNGPPlus_AdafruitFruitJamTouchDeck_arm_piousb.uf2` instead of the Fruit Jam binary.
 
-- Games start at **3x**, where HDMI boards start at Normal. **Picture size** sets the size as on HDMI, scaled to the smaller display: **Normal** shows the game at its original size with the bezel around it, **3x** at 1.5 times its size, which fills most of the display. A size once chosen is saved on the SD card and also applies when the card is used in an HDMI board. An enlarged picture is shown without the bezel, and the frame rate is then shown in the top left corner of the game picture.
+- Games start at **3x**, where HDMI boards start at Normal. **Picture size** sets the size as on HDMI, scaled to the smaller display: **Normal** shows the game at its original size with the bezel around it, **3x** at 1.5 times its size, which fills most of the display. A size once chosen is saved on the SD card and also applies when the card is used in an HDMI board. Beside an enlarged picture the display shows a narrow bezel: the artwork of the game's own bezel, or the name of the console. The frame rate is then shown in the top left corner of the game picture.
 - Screen Mode, Scanline Type, Display Mode, External Audio and Overscan fix in menu are not offered: the display has no scanlines and no overscan, and sound always comes from the speaker or the headphone jack of the Fruit Jam. SELECT + UP/DOWN has no effect.
 - The touch screen and the buttons of the Touch Deck are not used.
 - The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the emulator's log messages, and in [USB drive mode](#usb-drive-mode) also as a drive.
@@ -185,7 +206,7 @@ Games run at full speed on the original Pico, in color and with sound. There are
 
 - **Size of the games.** With 2 MB of flash, a Pico holds games of up to 1 MB. Games that do not fit are left out of the list in the menu.
 - **No bezels.** The RP2040 does not have enough memory for a bezel around the picture. Box art and game info are shown in the menu.
-- **Red flicker in the menu.** On boards with HDMI, red lines can flash briefly while the menu is shown. This is harmless and does not happen during a game.
+- **Black picture.** On boards with HDMI, the picture can turn black for a moment when a game starts or ends, or when the settings menu is opened or closed. This is harmless.
 
 RP2040 images are the ones without `pico2` in the file name:
 
@@ -223,9 +244,27 @@ In a game, Button1 is the A button of the console and Button2 its B button, so t
 - Button1 : Back to parent folder.
 - Button3 : Open the [recently played list](#recently-played-games).
 - START: Show metadata and box art (when available).
-- SELECT: Opens a setting menu. Here you can change settings like screen mode, scanlines, framerate display, menu colors, the overscan fix for the menus, [USB drive mode](#usb-drive-mode) and other board specific settings. Settings can also be changed in-game by pressing some button combinations as explained below. The settings menu can also be opened in-game.
+- SELECT: Opens a setting menu. Here you can change settings like screen mode, scanlines, framerate display, the colors of the menu, the overscan fix for the menus, [USB drive mode](#usb-drive-mode) and other board specific settings. Settings can also be changed in-game by pressing some button combinations as explained below. The settings menu can also be opened in-game.
 
-**Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. The color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is selected.
+**Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. On RP2040 boards, the color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the text menu of RP2040 boards, SELECT on any setting jumps straight to the SAVE/CANCEL/DEFAULT row, and changes are only applied when **SAVE** is selected. The [graphical menu](#graphical-menu-rp2350) saves them when the settings are closed.
+
+**Reboot** in the settings menu restarts the board. During a game the button must be pressed twice, because progress that has not been saved is lost. The entry is not present when running under pico-bootLoader, where **Return to boot loader** does the same.
+
+**System info** in the settings menu, on RP2350 boards with the graphical menu, shows the version, the board the program was built for (its name and `HW_CONFIG` number), a QR code that links to this repository, and the available space and size of the SD card, the flash memory, the internal SRAM and, when it is fitted, PSRAM. The available flash memory is the room for a game, whether or not a game is stored there.
+
+### Graphical menu (RP2350)
+
+![The graphical menu: list of games, game information, settings during a game and splash screen](assets/screenshots/menu.png)
+
+On RP2350 boards the menu is graphical. RP2040 boards have a text menu with the same functions and the same buttons.
+
+- The list shows the box art and details of the selected game. This requires the [metadata pack](#using-metadata); without it a QR code with the download link of the pack is shown. With **Box art in list** in the settings menu turned off, the list uses the full width of the screen; START still shows the game information.
+- The settings, the screens opened from them, the save states and messages open in a panel. During a game, the game remains visible around and through the panel. **Border Mode** is called **Border** there. It is listed under *Emulator specific*, with the **Picture size** and the **Language**.
+- Changed settings are saved when the settings are closed, also when that is done with an entry such as *Quit game*. **UNDO** takes back the changes made since the settings were opened, and **DEFAULT** restores the default values; SELECT goes to these two buttons. A change that restarts the board asks for confirmation first.
+- The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. RP2040 boards have *Menu Font Color* and *Menu Font Back Color* instead.
+- The picture of the splash screen shows a game playing on the Neo Geo Pocket: a title screen and a few seconds of the game, repeated for as long as the splash screen is shown.
+- A short tune is played with the splash screen, and the line under the title ends in a firework on its last chord. After that the title changes color. The menu then opens as a circle from the firework. On HDMI and DVI the tune starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune. The tune can be turned off with **Startup tune** in the settings menu.
+- With **Button clicks** in the settings menu, a short click is heard when a button is pressed in the menu. It is off by default.
 
 ## Recently played games
 
@@ -285,7 +324,7 @@ On the Fruit Jam with the [Touch Deck](#fruit-jam-touch-deck) (HW_CONFIG 19), th
 - START + DOWN: Save the state of the game.
 - START + Button2: Toggle framerate display.
 - SELECT + UP/SELECT + DOWN: switches screen modes. No effect on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
-- **Boards with HSTX video, the Fruit Jam Touch Deck and the PicoPocket only**: SELECT + Button1 or Button2: Switch the picture size between Normal and 3x. The size can also be set under *Picture size* in the settings menu.
+- **Boards with HSTX video, the Fruit Jam Touch Deck and the PicoPocket only**: SELECT + Button1 or Button2: Switch the picture size between Normal and 3x. The size can also be set under *Picture size* in the settings menu. On RP2350 boards a narrow bezel is shown beside the game at 3x: the artwork of the game's own bezel, or the name of the console.
 - **Pimoroni Pico DV Demo Base only**: SELECT + LEFT: Switch audio output to the connected speakers on the line-out jack of the Pimoroni Pico DV Demo Base. The speaker setting will be remembered when the emulator is restarted.
 - **Fruit Jam, Olimex RP2040-PICO-PC and PicoPocket**: START + LEFT/RIGHT: Adjust the volume of the speaker or audio jack. *Volume* in the settings menu sets it as well; a short tune plays while it is selected.
 - **Fruit Jam Only**
@@ -309,18 +348,21 @@ Games that save to their own cartridge do so on the SD card, in `/SAVES`. The fi
 
 ## Using metadata
 
-<img src="assets/screenshots/info.png" width="640" alt="Box art, game info and the description of Metal Slug - 2nd Mission in the menu">
+| RP2040 | RP2350 |
+|:--:|:--:|
+| <img src="assets/screenshots/info_rp2040.png" width="400" alt="RP2040: box art, details and the start of the description of Crush Roller"> | <img src="assets/screenshots/info_rp2350.png" width="400" alt="RP2350: box art, details and the description of Metal Slug - 1st Mission"> |
+| Information screen | Information screen with a description that scrolls |
 
 Download the metadata pack from the [releases page](https://github.com/PicoPlus-devel/pico-ngpPlus/releases/latest/download/NGPMetadata.zip). It contains box art, game info and a bezel for each game. The menu shows the box art and game info of the selected game. When the screensaver is started, random box art is shown. In a game, the bezel is shown around the picture on RP2350 boards.
 
 - Download pack [here](https://github.com/PicoPlus-devel/pico-ngpPlus/releases/latest/download/NGPMetadata.zip).
-  - Extract the zip contents to the **root of the SD card**.
+  - Extract the zip contents to the **root of the SD card**. Use a card reader for this: the pack consists of thousands of small files, and copying them in [USB drive mode](#usb-drive-mode) takes a very long time.
   - In the menu:
     - Highlight a game and press **START** → show cover art and metadata.
-    - Press **SELECT** → show full game description.
+    - The full description: on RP2350 boards UP/DOWN scrolls it by a line and LEFT/RIGHT by a page, on RP2040 boards **SELECT** shows it.
     - Press **Button1** → return to menu.
     - Press **START** or **Button2** → start the game.
-  - In a game, **Border Mode** in the settings menu selects the bezel: **Game-Specific** or **Neo Geo Pocket Console**. A game without its own bezel shows the console.
+  - In a game, **Border Mode** in the settings menu selects the bezel: **Game-Specific**, **Neo Geo Pocket Console** or **Off** (no bezel). With **Game-Specific**, a game without its own bezel shows the console.
 
 | Game-Specific | Neo Geo Pocket Console | Game-Specific, picture size 3x |
 | ------- | ------ | ------ |
@@ -332,7 +374,7 @@ The bezels of three other games:
 | ------- | ------ | ------ |
 | <img src="assets/screenshots/bezel_samurai.png" width="320" alt="Samurai Shodown! 2 with its bezel"> | <img src="assets/screenshots/bezel_kof.png" width="320" alt="King of Fighters R-2 with its bezel"> | <img src="assets/screenshots/bezel_crush.png" width="320" alt="Crush Roller with its bezel"> |
 
-The files are named after the CRC32 checksum of the game, in `/Metadata/NGP`. `tools/mkmetadata.py` makes the pack from the sources listed under [Credits](#credits). For the game information it needs the Client ID and secret of an [IGDB](https://api-docs.igdb.com/) account, which are passed as environment variables.
+The files are named after the CRC32 checksum of the game, in `/Metadata/NGP`. On RP2350 boards the menu keeps the checksums it has calculated in `/Metadata/NGP/romcrc.dat` (64.5 KB), so a game is read only once. The file can be deleted at any time; it is then created again. `tools/mkmetadata.py` makes the pack from the sources listed under [Credits](#credits). For the game information it needs the Client ID and secret of an [IGDB](https://api-docs.igdb.com/) account, which are passed as environment variables.
 
 ## Building from source
 
@@ -371,4 +413,4 @@ The project is available under the GNU General Public License version 3, see [LI
 
 ### Use of AI
 
-The changes to the emulation core, the video and sound, the board glue, the drawings, the metadata tools, the host program and the documentation were developed by Frank Hoedemakers with the help of [Anthropic Claude](https://www.anthropic.com/claude) (Opus 5.6).
+The changes to the emulation core, the video and sound, the board glue, the graphical menu with its splash picture and tune, the drawings, the metadata tools, the host program and the documentation were developed by Frank Hoedemakers with the help of [Anthropic Claude](https://www.anthropic.com/claude) (Opus 5.6).
