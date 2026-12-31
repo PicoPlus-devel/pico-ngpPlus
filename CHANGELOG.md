@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**v0.1** is the first release: a Neo Geo Pocket and Neo Geo Pocket Color emulator for the Raspberry Pi Pico and Pico 2, with HDMI output or an LCD screen.
+**v1.0** is the first release: a Neo Geo Pocket and Neo Geo Pocket Color emulator for the Raspberry Pi Pico and Pico 2, with HDMI output or an LCD screen.
 
 # General Info
 
@@ -8,7 +8,7 @@
 
 [See the setup section in the pico-infonesPlus readme for how to install and wire up](https://github.com/PicoPlus-devel/pico-infonesPlus#setup)
 
-# v0.1 Release notes
+# v1.0 Release notes
 
 ![The graphical menu: list of games, game information, settings during a game and splash screen](https://github.com/PicoPlus-devel/pico-ngpPlus/raw/main/assets/screenshots/menu.png)
 
